@@ -62,44 +62,42 @@ export const onNameLookup: OnNameLookupHandler = async (request: {
 };
 
 export const onInstall: OnInstallHandler = async () => {
+  console.log('onInstall called');
   await snap.request({
     method: 'snap_dialog',
     params: {
       type: 'alert',
       content: (
         <Box>
-          <Heading>Installation successful 🎉</Heading>
+          <Heading>You're all set! ✅</Heading>
           <Text>
-            MetaMask can now send to a number of social handles and domans.
+            Now you can use your favorite identifiers in the send flow
           </Text>
           <Divider />
-          <Row label="IDriss">
-            <Text>username.x</Text>
+          <Row label="Twitter">
+            <Text>[name].x / [name].twitter</Text>
           </Row>
-          <Row label="">
-            <Text>username.twitter</Text>
+          <Row label="Email">
+            <Text>my@email.com</Text>
+          </Row>
+          <Row label="Phone">
+            <Text>+11234567890</Text>
           </Row>
           <Divider />
           <Row label="Farcaster">
-            <Text>username.fc</Text>
-          </Row>
-          <Row label="">
-            <Text>username.farcaster</Text>
+            <Text>[name].fc / [name].farcaster</Text>
           </Row>
           <Divider />
           <Row label="Lens">
-            <Text>username.lens</Text>
+            <Text>[name].lens</Text>
           </Row>
           <Divider />
           <Row label="Unstoppable Domains">
-            <Text>Valid UDs</Text>
+            <Text>[name].[domain]</Text>
           </Row>
           <Divider />
           <Row label="ENS">
-            <Text>
-              Valid ENS, given it does not resolve to a contract address on
-              Mainnet
-            </Text>
+            <Text>[name].eth</Text>
           </Row>
         </Box>
       ),
